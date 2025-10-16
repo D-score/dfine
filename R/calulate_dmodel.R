@@ -85,7 +85,7 @@ calculate_dmodel <- function(
     )
     transform <- calculate_transform(original = -fit$betapar, transformed = tau)
   } else {
-    if (transform == "auto") {
+    if (length(transform) == 1 && transform == "auto") {
       # auto: approximate published key
       tau_new <- -fit$betapar
       tau_old <- get_tau(items = names(tau_new), key = "gsed2406")
@@ -97,11 +97,6 @@ calculate_dmodel <- function(
         data.frame(tau_new = tau_new, tau_old = tau_old)
       )
       transform <- coef(calib)
-    } else if (is.numeric(transform) && length(transform) == 2L) {
-      transform <- calculate_transform(
-        original = -fit$betapar,
-        transformed = tau
-      )
     } else if (length(transform) != 2L) {
       stop("The 'transform' argument must be a vector of length 2.")
     }
