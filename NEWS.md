@@ -1,3 +1,7 @@
+# dfine 0.13.0.9000
+
+- Makes `calculate_dmodel()` work with ` 2-length numeric vector
+
 # dfine 0.13.0
 
 - Reverts `gsed4` --> `gsed3` in `calculate_dmodel()` and `plot_tau_contrast()`, so now all code uses the gsed3 lexicon
