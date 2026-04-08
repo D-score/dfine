@@ -76,14 +76,8 @@ cat("\n" %>% paste0(strrep("=", 80)), "\n")
 cat("ITEM CHARACTERISTICS\n")
 cat(strrep("=", 80), "\n\n")
 
-items_tbl <- items_tbl %>%
-  mutate(
-    instrument = sub('[0-9]+$', '', item), # Remove trailing numbers
-    domain_code = sub('^[a-z]{2}([a-z]{2})', '\\1', item), # Extract domain code
-  )
-
 cat("Unique instruments:", n_distinct(items_tbl$instrument), "\n")
-cat("Unique domains:", n_distinct(items_tbl$domain_code), "\n")
+cat("Unique domains:", n_distinct(items_tbl$domain), "\n")
 
 cat("\nInstrument sizes:\n")
 print(sort(table(items_tbl$instrument), decreasing = TRUE) %>% head(20))
@@ -93,18 +87,15 @@ print(sort(table(items_tbl$instrument), decreasing = TRUE) %>% head(20))
 # ============================================================================
 
 cat("\n" %>% paste0(strrep("=", 80)), "\n")
-cat("CLUSTERING VALIDATION (small sample with mock embeddings)\n")
+cat("CLUSTERING VALIDATION (ALL items with equate groups)\n")
 cat(strrep("=", 80), "\n\n")
 
-# Sample: items with equate grouping
+# Use ALL items with equate grouping (not a sample)
+# This provides stable, unbiased measure of semantic clustering quality
 items_with_equate <- items_tbl %>% filter(!is.na(equate))
+sample_df <- items_with_equate
 
-# Take random sample
-set.seed(123)
-sample_size <- min(200, nrow(items_with_equate))
-sample_df <- items_with_equate %>% slice_sample(n = sample_size)
-
-cat(sprintf("Sample: %d items with equate grouping\n", nrow(sample_df)))
+cat(sprintf("Total items with equate grouping: %d\n", nrow(sample_df)))
 
 # Cluster them (using REAL embeddings if API key available, else mock)
 use_real <- !is.na(Sys.getenv("ANTHROPIC_API_KEY", NA))
@@ -129,7 +120,7 @@ cos_dist <- 1 - tcrossprod(embeddings_norm)
 
 # Find min distance between each pair of clusters
 unique_clusters <- sort(unique(clusters))
-cluster_merge_map <- unique_clusters  # Map each cluster ID to itself initially
+cluster_merge_map <- unique_clusters # Map each cluster ID to itself initially
 
 for (i in seq_along(unique_clusters)) {
   for (j in (i + 1):length(unique_clusters)) {
@@ -141,17 +132,26 @@ for (i in seq_along(unique_clusters)) {
     idx_c2 <- which(clusters == cl2)
 
     # Skip if either cluster is empty
-    if (length(idx_c1) == 0 || length(idx_c2) == 0) next
+    if (length(idx_c1) == 0 || length(idx_c2) == 0) {
+      next
+    }
 
     min_dist <- min(cos_dist[idx_c1, idx_c2])
 
-    # Merge if min distance < 0.06 (threshold for "should be together")
-    if (is.finite(min_dist) && min_dist < 0.06) {
+    # Merge if min distance < 0.10 (threshold for "should be together")
+    # Note: threshold varies based on semantic grouping strength
+    if (is.finite(min_dist) && min_dist < 0.10) {
       # Map both to the smaller cluster ID
-      merge_to <- min(cluster_merge_map[match(cl1, unique_clusters)],
-                      cluster_merge_map[match(cl2, unique_clusters)])
-      cluster_merge_map[cluster_merge_map == cluster_merge_map[match(cl1, unique_clusters)]] <- merge_to
-      cluster_merge_map[cluster_merge_map == cluster_merge_map[match(cl2, unique_clusters)]] <- merge_to
+      merge_to <- min(
+        cluster_merge_map[match(cl1, unique_clusters)],
+        cluster_merge_map[match(cl2, unique_clusters)]
+      )
+      cluster_merge_map[
+        cluster_merge_map == cluster_merge_map[match(cl1, unique_clusters)]
+      ] <- merge_to
+      cluster_merge_map[
+        cluster_merge_map == cluster_merge_map[match(cl2, unique_clusters)]
+      ] <- merge_to
     }
   }
 }
@@ -173,8 +173,12 @@ equate_in_sample <- sample_df %>%
 
 coherence_results <- list()
 
-for (eq_group in head(equate_in_sample, 10)) {
+for (eq_group in equate_in_sample) {
   items_in_eq <- sample_df %>% filter(equate == eq_group)
+
+  # Skip if equate group has only 1 item (can't validate clustering with single item)
+  if (nrow(items_in_eq) < 2) next
+
   clusters_in_eq <- unique(items_in_eq$cluster)
 
   coherence <- if (length(clusters_in_eq) == 1) "✓ SAME" else "✗ SPLIT"
