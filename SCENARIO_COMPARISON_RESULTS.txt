@@ -1,0 +1,130 @@
+================================================================================
+SCENARIO COMPARISON: Semantic Only (S1) vs Semantic + Tau (S2)
+================================================================================
+
+KEY FINDING: Tau Significantly Improves Confidence, Not Coverage
+
+While both scenarios provide difficulty estimates for 90.9% of items, Scenario 2
+dramatically improves confidence levels through direct use of empirical tau values.
+
+================================================================================
+1. COVERAGE (Non-NA Difficulty Estimates)
+================================================================================
+
+Metric                          Scenario 1      Scenario 2      Change
+─────────────────────────────────────────────────────────────────────
+Total items                     3836            3836            —
+Items with difficulty           3488            3488            +0 (0%)
+Coverage                        90.9%           90.9%           ±0.0%
+
+→ INSIGHT: Clustering structure is identical (both use semantic clustering)
+→ Coverage comes from cluster-based fallback, not tau values directly
+
+================================================================================
+2. CONFIDENCE LEVELS (Quality of Estimates)
+================================================================================
+
+HIGH CONFIDENCE:                0 items         1575 items      +1575 (41%)
+(Empirical tau from calibration data)
+
+MEDIUM CONFIDENCE:              0 items         1913 items      +1913 (50%)
+(Cluster-based estimates, but some tau in cluster)
+
+LOW CONFIDENCE:                 3836 items      348 items       -3488 (91%)
+(Cluster-based estimates, no tau in cluster)
+
+→ INSIGHT: Scenario 2 classifies 91% of items as HIGH or MEDIUM confidence
+→ Scenario 1 classifies ALL items as LOW confidence (semantic fallback)
+
+================================================================================
+3. LEVERAGE OF EMPIRICAL TAU
+================================================================================
+
+Items WITH empirical tau (1575 items, 41% of all):
+  Scenario 1: 1575/1575 (100%) → difficulty from cluster median
+  Scenario 2: 1575/1575 (100%) → difficulty from direct tau VALUE
+  
+  → Scenario 2 directly uses better estimates for 1575 items
+
+Items WITHOUT tau (2261 items, 59% of all):
+  Scenario 1: 1913/2261 (84.6%) → cluster-based fallback
+  Scenario 2: 1913/2261 (84.6%) → cluster-based fallback
+  
+  → Both scenarios use identical fallback for new/unmapped items
+
+================================================================================
+4. CONFIDENCE DISTRIBUTION
+================================================================================
+
+Scenario 1 (Semantic Only):
+  High:   0% (0 items) — No empirical data available
+  Medium: 0% (0 items)
+  Low:   100% (3836 items) — All estimates are semantic/cluster-based
+
+Scenario 2 (Semantic + Tau):
+  High:   41% (1575 items) — Direct empirical tau from gsed2406
+  Medium: 50% (1913 items) — Cluster-based but some tau in cluster
+  Low:    9% (348 items) — Cluster-based, no tau in cluster
+
+→ Scenario 2 shifts 91% of items from LOW to HIGH/MEDIUM confidence
+
+================================================================================
+5. STATUS LABELS (Where estimates come from)
+================================================================================
+
+Scenario 1:
+  Empirical:  0 items (0%)
+  Semantic:  3836 items (100%)
+  Uncertain:  0 items (0%)
+
+Scenario 2:
+  Empirical:  1575 items (41%) — Direct from calibration data
+  Semantic:  2261 items (59%) — Cluster-based fallback
+  Uncertain:  0 items (0%)
+
+================================================================================
+6. CLUSTERING COHERENCE (Unchanged)
+================================================================================
+
+Expert equate group coherence: 54.6% (both scenarios)
+
+→ Expected: Tau doesn't affect clustering structure, only difficulty estimates
+
+================================================================================
+CONCLUSION
+================================================================================
+
+The 54.6% clustering coherence DOES NOT grow when accounting for tau, because:
+
+1. TAU IS A DIFFICULTY MEASURE, NOT A SEMANTIC MEASURE
+   - Rasch-estimated tau reflects item difficulty along a unidimensional scale
+   - Expert equate groups are defined by semantic equivalence
+   - Tau values within same equate group intentionally vary (different difficulty)
+
+2. SCENARIO 2's VALUE IS IN CONFIDENCE & PRECISION, NOT COVERAGE
+   - Difficulty estimates: Same coverage (90.9% for both)
+   - Confidence levels: +1575 HIGH confidence items (41% improvement)
+   - Direct empirical data: +1575 items with empirical tau
+
+3. THE ARCHITECTURE IS CORRECT
+   - Scenario 1: Baseline semantic clustering (54.6% coherent equates)
+   - Scenario 2: Same clustering + empirical tau (better confidence)
+   - Scenario 3: Same clustering + Rasch data (best confidence)
+
+4. PRACTICAL IMPACT
+   - New items without tau can borrow from cluster (84.6% success)
+   - Items WITH tau get direct empirical values (100% coverage)
+   - Users know which estimates are empirical (HIGH) vs inferred (MEDIUM/LOW)
+
+================================================================================
+NEXT STEPS
+================================================================================
+
+1. ✓ Scenario 1 & 2 validated: Clustering stable, confidence improves with tau
+2. → Scenario 3: Validate Rasch-based estimates on full response data
+3. → Integration: Deploy all three scenarios in production dfine_run()
+4. → Analysis: Examine 146 non-coherent equate groups for patterns
+
+================================================================================
+Generated: 2026-04-08
+Status: ANALYSIS COMPLETE
