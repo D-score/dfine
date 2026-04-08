@@ -1,0 +1,221 @@
+---
+title: "D-score Semantic Network: Clustering Analysis"
+subtitle: "Exploratory findings from heuristic embeddings"
+author: "D-score Team"
+format:
+  revealjs:
+    width: 1280
+    height: 900
+---
+
+```{css}
+/* Global font size */
+.reveal {
+  font-size: 18pt;
+}
+
+.reveal h1, .reveal h2, .reveal h3, .reveal h4, .reveal h5, .reveal h6 {
+  text-transform: none;
+}
+
+/* Figure caption styling */
+.reveal figure figcaption,
+.reveal .caption {
+  font-size: 6pt;
+}
+```
+
+## Hoofddoel (Main Goal)
+
+Het ontwikkelen van een werkende proof-of-concept pipeline die aantoont dat ontwikkelingsitems:
+
+- **automatisch semantisch geclusterd** kunnen worden;
+- **gepositioneerd kunnen worden op de D-score-schaal**;
+- **voorzien kunnen worden van een indicatie van Rasch-compatibiliteit en betrouwbaarheid**;
+
+op basis van een **combinatie van tekst (semantiek) en beschikbare empirische informatie**.
+
+## Goal & Approach
+
+### Three-Scenario Framework
+
+We're building a Rasch-based item difficulty estimation system for developmental assessment with three levels of sophistication:
+
+1. **Scenario 1: Semantic only**
+   - Item text → heuristic embeddings (384 dims)
+   - Clustering via Ward.D2 hierarchical method
+   - Difficulty: cluster median of known tau values (fallback: NA)
+
+2. **Scenario 2: Semantic + tau reference**
+   - Same clustering + gsed2406 fixed tau values
+   - Difficulty: empirical tau where available, cluster-weighted estimate elsewhere
+   - Confidence: higer for empirical, lower for interpolated
+
+3. **Scenario 3: Semantic + Rasch empirical**
+   - Same clustering + Rasch analysis on childdevdata (28,465 × 1,299 wide response matrix)
+   - Fixed 482 items to gsed2406, estimated 771 items from response patterns
+   - Difficulty: direct Rasch estimates or cluster median
+
+### Heuristic Embeddings Strategy
+
+The embeddings encode:
+- **Verb semantics** — 5 activity categories (motor_gross, motor_fine, cognitive, language, social)
+- **Object interactions** — what the child manipulates/observes
+- **Developmental progression** — age-based complexity boosting
+
+Result: 3,836 items → 64 clusters organized by developmental domain
+
+## Results
+
+### Cluster Distribution
+
+- **10 largest clusters** account for 3,078 items (80% of total)
+- **Clear domain separation**:
+  - Cluster 2 (1,969): Foundational communication + motor
+  - Cluster 7 (236): Expressive language
+  - Cluster 5 (176): Receptive language
+  - Cluster 35 (95): Gross motor
+  - Cluster 18 (85): Fine motor
+  - Cluster 3 (81): Social-emotional
+
+### AQI Instrument Findings
+
+The AQI (Ages & Stages Questionnaire) has **322 items** distributed across:
+- **60 clusters** (not monolithic)
+- **6 subtypes**: aqicmc, aqifmc, aqigmc, aqipxc, aqislc, aqiNAc
+- Each subtype spans **15-23 clusters** based on semantic activity type
+
+**Key insight**: Semantic clustering does not fragment instruments. Instead, items naturally group by shared developmental constructs, even across different assessment scales.
+
+## Rasch Tau by Item Index
+
+```{r}
+#| echo: false
+#| fig-width: 14
+#| fig-height: 8
+#| fig-cap: "Rasch difficulty estimates by item index. Blue points (n=482) are fixed to gsed2406; orange points (n=771) are estimated from response patterns."
+
+library(dscore)
+library(dplyr)
+library(ggplot2)
+
+rasch_result <- readRDS("cache/scenario3_rasch.rds")
+rasch_items <- rasch_result$rasch_items
+rasch_tau <- rasch_result$rasch_tau
+items_fixed_vec <- as.character(rasch_result$items_fixed)
+
+# Create data frame
+tau_df <- data.frame(
+  item_index = seq_along(rasch_items),
+  item = rasch_items,
+  tau = sapply(rasch_items, function(x) rasch_tau[[x]]),
+  status = if_else(rasch_items %in% items_fixed_vec, "fixed", "estimated"),
+  stringsAsFactors = FALSE
+)
+
+# Plot
+ggplot(tau_df, aes(x = item_index, y = tau, color = status)) +
+  geom_point(alpha = 0.6, size = 2) +
+  scale_color_manual(
+    values = c("fixed" = "#1f77b4", "estimated" = "#ff7f0e"),
+    labels = c(
+      "fixed" = "Fixed to gsed2406",
+      "estimated" = "Estimated from Rasch"
+    ),
+    name = "Status"
+  ) +
+  labs(
+    title = "Rasch Difficulty Estimates by Item Index",
+    x = "Item Index (1253 items in analysis)",
+    y = "D-score (tau)"
+  ) +
+  theme_minimal() +
+  theme(
+    panel.grid.minor = element_blank(),
+    legend.position = "bottom"
+  )
+
+```
+
+**Summary**:
+- Blue points (482 items): fixed anchors to gsed2406
+- Orange triangles (771 items): estimated from response patterns
+- Range: τ = 13.2 to 96.6
+- Fixed items preserve scale reference; estimated items fill gaps in coverage
+
+## Cluster 5 Example (Receptive Language)
+
+```{r}
+#| echo: false
+
+library(dscore)
+library(dplyr)
+
+# Load data
+items_tbl <- get_itemtable()
+source("scripts/dfine_run.R")
+embeddings <- get_embeddings(items_tbl$label, use_cache = TRUE)
+clusters <- cluster_items(
+  embeddings,
+  n_clusters = max(10, nrow(items_tbl) %/% 8)
+)
+
+cluster_df <- data.frame(
+  item = items_tbl$item,
+  cluster = clusters,
+  label = items_tbl$label,
+  stringsAsFactors = FALSE
+)
+
+rasch_result <- readRDS("cache/scenario3_rasch.rds")
+rasch_items <- rasch_result$rasch_items
+rasch_tau <- rasch_result$rasch_tau
+items_fixed_vec <- as.character(rasch_result$items_fixed)
+
+# Build cluster 5 analysis
+cluster_5 <- cluster_df %>%
+  filter(cluster == 5) %>%
+  arrange(item) %>%
+  mutate(
+    empirical = if_else(item %in% rasch_items, "yes", "no"),
+    is_fixed = if_else(item %in% items_fixed_vec, "fixed", "estimated"),
+    tau = NA_real_
+  )
+
+# Add tau values
+for (i in seq_len(nrow(cluster_5))) {
+  item_code <- cluster_5$item[i]
+  if (item_code %in% rasch_items) {
+    cluster_5$tau[i] <- rasch_tau[[item_code]]
+  }
+}
+
+# Sort by tau and take first 20
+cluster_5_top <- cluster_5 %>%
+  filter(empirical == "yes") %>%
+  arrange(tau) %>%
+  head(20) %>%
+  select(item, label, tau, is_fixed)
+
+# Create display table
+display_tbl <- cluster_5_top %>%
+  mutate(
+    tau = round(tau, 1),
+    label = substr(label, 1, 60)
+  ) %>%
+  rename(
+    Item = item,
+    Label = label,
+    "D-score" = tau,
+    Status = is_fixed
+  )
+
+knitr::kable(display_tbl, format = "html")
+
+```
+
+**Cluster 5 Summary**: 176 items total, 56 with empirical tau (32.6%)
+- Primary traits: **Language comprehension + cognitive understanding**
+- Anchors: aqicmc038, aqicmc061 (both fixed to gsed2406)
+- Range: τ = 13.2 to 85.5
+- Semantic theme: Naming, identifying, understanding — receptive vocabulary and comprehension
