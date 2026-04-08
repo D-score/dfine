@@ -131,9 +131,24 @@ test_pairs <- list(
 
 ---
 
-## Iteration 3: [PLANNED] Sequence/progression keywords
+## Iteration 3: [PLANNED] Expanded verb lexicon + alias pairs
 
 **Version**: 1.2
+**Rationale**: Current verb lexicon handles ~60% of cases well; remaining 40% need:
+- Verb aliases: "picture vocabulary" should link to "names pictures" (both cognitive_language)
+- Finer verb categorization: distinguish "grasp" vs "hold" vs "holds" as semantic variants
+- Context modifiers: "goes alone" and "walks alone" should group by "alone" modality
+
+**Planned changes**:
+- Add verb synonym pairs: (grasp→hold), (picture→identify), (tower→build), (vocabulary→identify)
+- Create verb modifier dimensions for modality: "alone", "with support", "independently", "together"
+- Add object size keywords: "small", "large" as context boosters (lower priority than verbs)
+
+---
+
+## Iteration 4: [PLANNED] Sequence/progression keywords
+
+**Version**: 1.3
 **Date**: [TBD]
 **Change**: [To implement]
 - Add sequence/progression keywords (e.g., "first", "then", "gradually", "sequence", "progression")

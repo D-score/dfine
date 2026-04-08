@@ -1,0 +1,147 @@
+Doel en randvoorwaarden — Exploratieproject
+
+D-score Semantisch Netwerk (Proof-of-Concept)
+ 
+1. Doel van het project
+
+Hoofddoel
+
+Het ontwikkelen van een werkende proof-of-concept pipeline die aantoont dat ontwikkelingsitems:
+•	automatisch semantisch geclusterd kunnen worden;
+•	gepositioneerd kunnen worden op de D-score-schaal;
+•	en voorzien kunnen worden van een indicatie van Rasch-compatibiliteit en betrouwbaarheid;
+
+op basis van een combinatie van tekst (semantiek) en beschikbare empirische informatie.
+ 
+Subdoelen
+1.	Semantische structuur zichtbaar maken
+Aantonen dat items met vergelijkbare inhoud automatisch in dezelfde clusters terechtkomen.
+2.	Hybride moeilijkheidsschatting demonstreren
+Laten zien dat ontbrekende itemmoeilijkheden plausibel kunnen worden geschat:
+o	primair via empirische data (indien aanwezig);
+o	secundair via semantische nabijheid binnen clusters.
+3.	Minimale kwaliteitsbeoordeling operationaliseren
+Definiëren en toepassen van eenvoudige, transparante criteria voor:
+o	itemkwaliteit (infit/outfit indien beschikbaar);
+o	clusterconsistentie;
+o	confidence van schattingen.
+4.	Toepasbaarheid voor nieuwe instrumenten illustreren
+Demonstreren dat een nieuw instrument zonder volledige kalibratie:
+o	gekoppeld kan worden aan bestaande items;
+o	en voorzien kan worden van een voorlopige D-score schaal.
+ 
+Resultaat (concreet)
+
+Een werkende functie:
+dfine_run(input_csv)
+die een dataset oplevert met per item:
+•	clusterindeling
+•	geschatte moeilijkheid
+•	(indien beschikbaar) Rasch-fit
+•	confidence score
+•	status (empirisch / semantisch / onzeker)
+ 
+2. Reikwijdte (scope)
+
+In scope
+•	±3000 items uit ±20 instrumenten
+•	gebruik van bestaande key (bijv. 2510) als referentie
+•	combinatie van:
+o	semantische informatie (tekst)
+o	pass/fail data (indien beschikbaar)
+•	implementatie in R (dfine package, minimaal skelet)
+•	eenmalige verwerking (batch)
+ 
+Buiten scope (expliciet)
+•	productieklare API of integratie in JAMES
+•	volledige automatisering van itemgeneratie
+•	uitgebreide psychometrische optimalisatie
+•	formele validatie/publicatie
+•	real-time of schaalbare infrastructuur
+ 
+3. Randvoorwaarden
+
+Tijd en capaciteit
+•	maximale doorlooptijd: 3 dagen
+•	focus op werkende demonstratie, niet op volledigheid
+ 
+Technische randvoorwaarden
+•	gebruik van bestaande pretrained embedding modellen
+•	geen of minimale modeltraining/fine-tuning
+•	eenvoudige, robuuste clusteringmethoden
+•	gebruik van bestaande R-packages (bijv. reticulate, eRm, stats)
+ 
+Methodologische randvoorwaarden
+•	Rasch-model blijft leidend voor interpretatie van moeilijkheid
+•	semantiek ondersteunt, maar vervangt geen empirische kalibratie
+•	hybride aanpak:
+o	met data → empirisch dominant
+o	zonder data → semantisch geïnformeerde schatting
+ 
+Kwaliteitscriteria (operationeel)
+
+Een item wordt als bruikbaar beschouwd indien:
+•	infit < 1.4 (indien beschikbaar)
+•	outfit < 1.4 (indien beschikbaar)
+•	afwijking van cluster ≤ 2 D-score punten
+
+Een cluster is bruikbaar indien:
+•	interne spreiding beperkt is
+•	semantische coherentie aannemelijk is
+
+Confidence is hoog indien:
+•	empirische data beschikbaar zijn
+•	Rasch-model succesvol is geschat
+•	fit-statistieken binnen grenzen liggen
+•	semantische afstand tot clustercentrum klein is
+ 
+Datavoorwaarden
+•	beschikbaarheid van:
+o	itemteksten
+o	metadata (instrument, domein)
+•	gedeeltelijke beschikbaarheid van:
+o	moeilijkheden (key 2510)
+o	pass/fail data
+•	subset met expert-clustering voor validatie
+ 
+4. Acceptatiecriteria (wanneer is het geslaagd?)
+
+Het project is geslaagd als:
+1.	De pipeline zonder handmatige interventie draait op een input CSV.
+2.	De output:
+o	plausibele clusters bevat;
+o	realistische moeilijkheidsschattingen oplevert;
+o	inzicht geeft in onzekerheid (confidence).
+3.	Een demonstratie laat zien dat:
+o	een nieuw instrument gekoppeld kan worden aan de D-score schaal;
+o	en dat de resultaten inhoudelijk interpreteerbaar zijn.
+ 
+5. Beperkingen (bewust geaccepteerd)
+•	clustering is niet optimaal of stabiel
+•	moeilijkheidsschattingen zijn indicatief, niet definitief
+•	beperkte validatie (geen uitgebreide benchmarking)
+•	afhankelijkheid van kwaliteit van itemteksten
+•	geen garantie op generaliseerbaarheid buiten dataset
+ 
+6. Verwachte opbrengst
+
+Direct
+•	werkende demonstrator
+•	inzicht in haalbaarheid van semantisch-psychometrische koppeling
+•	basis voor verdere ontwikkeling
+
+Indirect
+•	onderbouwing voor vervolgfinanciering
+•	verscherping van methodologische keuzes
+•	eerste bouwsteen richting operationalisatie (API / JAMES)
+ 
+7. Positionering van dit project
+
+Dit is expliciet een:
+
+exploratieproject gericht op bewijs van werking, niet op eindproductie.
+
+Het doel is niet om het probleem volledig op te lossen, maar om:
+•	aannemelijk te maken dat de aanpak werkt;
+•	en te identificeren waar verdere investering nodig is.
+

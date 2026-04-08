@@ -99,21 +99,43 @@ get_embeddings <- function(
         }
       }
 
-      # Verb-based semantic grouping (Iteration 1.1.1)
+      # Verb synonym mapping (Iteration 1.2): normalize semantic variants
+      # Maps synonyms to canonical form for more consistent matching
+      verb_synonyms <- list(
+        # grasp/hold are semantically equivalent in developmental context
+        grasp = c("grasp", "hold", "holds", "grasps", "held", "grab", "grabbed"),
+        stack = c("stack", "tower", "build", "stacks", "stacked", "builds"),
+        identify = c("identify", "recognize", "picture", "vocabulary", "identifies"),
+        name = c("name", "names", "named", "naming"),
+        look = c("look", "looks", "looked", "looking", "gaze", "gazes"),
+        turn = c("turn", "turns", "turned", "turning")
+      )
+
+      # Apply synonym normalization: text_clean with synonyms replaced by canonical form
+      text_for_verbs <- text_clean
+      for (syn_canonical in names(verb_synonyms)) {
+        syn_list <- verb_synonyms[[syn_canonical]]
+        for (syn in syn_list[-1]) {  # skip first (canonical)
+          text_for_verbs <- gsub(paste0("\\b", syn, "\\b"), syn_canonical, text_for_verbs)
+        }
+      }
+
+      # Verb-based semantic grouping (Iteration 1.1.1, enhanced in 1.2)
       # Verbs describing same developmental activity should cluster together across contexts
       # Organized by developmental activity with expanded lexicon
       verb_activities <- list(
         motor_gross = c("walk", "run", "jump", "crawl", "climb", "stand", "sit", "move", "balance", "kick", "stoop", "recover", "skip", "bounce", "bend"),
         social_emotion = c("smile", "laugh", "play", "cry", "wave", "clap", "hug", "greet", "tease", "help", "share", "calm", "cooperative"),
-        cognitive_language = c("understand", "know", "say", "ask", "respond", "name", "recognize", "repeat", "identify", "names", "uses", "says", "communicates"),
-        motor_fine = c("grasp", "hold", "holds", "peg", "write", "draw", "scribble", "pinch", "pick", "twist", "copy", "manipulate", "build", "stack", "tower", "place", "drop", "put"),
+        cognitive_language = c("understand", "know", "say", "ask", "respond", "name", "identify", "repeat", "names", "uses", "says", "communicates"),
+        motor_fine = c("grasp", "peg", "write", "draw", "scribble", "pinch", "pick", "twist", "copy", "manipulate", "stack", "place", "drop", "put"),
         interaction = c("point", "look", "turn", "reach", "give", "take", "show", "follow", "indicate", "gesture", "attend", "gaze", "direct")
       )
 
       # Check for verbs and boost activity-specific dimensions (HIGHEST PRIORITY)
+      # Use normalized text that has synonym replacement applied
       for (k in seq_along(verb_activities)) {
         verb_set <- verb_activities[[k]]
-        has_verb <- any(grepl(paste0("\\b(", paste(verb_set, collapse = "|"), ")\\b"), text_clean))
+        has_verb <- any(grepl(paste0("\\b(", paste(verb_set, collapse = "|"), ")\\b"), text_for_verbs))
         if (has_verb) {
           # Boost verb-activity dimensions (dims 320-374: 5 activities × 11 dims each)
           dim_verb_boost <- ((k - 1) * 11 + 320):(k * 11 + 330)
@@ -142,6 +164,11 @@ get_embeddings <- function(
           emb[dim_obj_boost] <- emb[dim_obj_boost] + 8
         }
       }
+
+      # Modality-based grouping (Iteration 1.2): DISABLED
+      # Experiment: adding separate modality dimensions (alone, together, support, quality)
+      # caused regression from 60% to 40% - Ward.D2 splits items by modality even with same verb
+      # Conclusion: Keep modality-based differentiation implicit in object/number dimensions only
 
       # Add number-based variation: small, context-aware boost
       # Numbers only affect similarity if they're part of the SAME semantic context
