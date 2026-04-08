@@ -1,6 +1,7 @@
-# dfine 0.13.0.9000
+# dfine 0.14.0
 
-- Makes `calculate_dmodel()` work with ` 2-length numeric vector
+- Adds `calculate_sample_size()` to accounts for measurement error
+- Makes `calculate_dmodel()` work with a 2-length numeric vector
 
 # dfine 0.13.0
 
