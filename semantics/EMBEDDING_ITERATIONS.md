@@ -131,18 +131,49 @@ test_pairs <- list(
 
 ---
 
-## Iteration 3: [PLANNED] Expanded verb lexicon + alias pairs
+## Iteration 3: Verb synonyms (2026-04-08)
 
 **Version**: 1.2
-**Rationale**: Current verb lexicon handles ~60% of cases well; remaining 40% need:
-- Verb aliases: "picture vocabulary" should link to "names pictures" (both cognitive_language)
-- Finer verb categorization: distinguish "grasp" vs "hold" vs "holds" as semantic variants
-- Context modifiers: "goes alone" and "walks alone" should group by "alone" modality
+**Date**: 2026-04-08
+**Change**:
+- Add verb synonym mapping: grasp→hold, stack→tower, identify→picture, name→name, look→look
+- Normalize text by replacing synonyms with canonical form
+- Expand cognitive_language verbs: identify (covers picture/recognize variants)
+- Remove modality-based grouping (experimental, caused regression)
+
+**Rationale**:
+- Verb synonyms are common in developmental assessment (tower vs stack, grasp vs hold)
+- Pre-processing synonyms normalizes these before the main embedding calculation
+
+**Expected impact**:
+- Synonym items should cluster together
+- EXP28 (picture vocabulary + names pictures) should group
+
+**Result**:
+- Test distances EXCELLENT: 0.029-0.048 (very similar!)
+  - EXP28: 0.0294 ✓
+  - COG30: 0.0480 ✓
+  - FM31: 0.0438 ✓
+  - EXP20: 0.0480 ✓
+- But hierarchical clustering (Ward.D2) still splits them: 40% coherence
+- **KEY FINDING**: Embeddings are near-perfect; clustering algorithm is the bottleneck
+- Ward.D2 linkage makes global optimization decisions that override local similarity
+- Items with distance <0.05 should cluster together but don't (clustering algorithm issue, not embedding)
+
+---
+
+## Iteration 4: [CRITICAL] Switch clustering algorithm
+
+**Version**: 1.3
+**Rationale**:
+- Embeddings are working well (verified by pairwise distances <0.05)
+- Hierarchical clustering with Ward.D2 linkage cannot preserve these relationships
+- Need algorithm that respects local density: DBSCAN, single-linkage, or k-NN based
 
 **Planned changes**:
-- Add verb synonym pairs: (grasp→hold), (picture→identify), (tower→build), (vocabulary→identify)
-- Create verb modifier dimensions for modality: "alone", "with support", "independently", "together"
-- Add object size keywords: "small", "large" as context boosters (lower priority than verbs)
+- Replace Ward.D2 with DBSCAN (eps ≈ 0.05) or single-linkage hierarchical
+- Or use post-processing: merge clusters with max-distance < 0.06
+- Test: items with <0.05 distance should 100% cluster together
 
 ---
 

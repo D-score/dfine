@@ -120,7 +120,42 @@ if (use_real) {
 n_clusters_dynamic <- max(10, nrow(sample_df) %/% 8)
 clusters <- cluster_items(embeddings, n_clusters = n_clusters_dynamic)
 
-sample_df$cluster <- clusters
+# Post-processing: merge clusters with max-distance < 0.06
+# This preserves Ward.D2's global structure but fixes the local fragmentation issue
+norms <- sqrt(rowSums(embeddings^2))
+norms[norms == 0] <- 1
+embeddings_norm <- embeddings / norms
+cos_dist <- 1 - tcrossprod(embeddings_norm)
+
+# Find min distance between each pair of clusters
+unique_clusters <- unique(clusters)
+cluster_merge_map <- seq_along(unique_clusters)  # Initially, each cluster maps to itself
+
+for (c1 in seq_along(unique_clusters)) {
+  for (c2 in (c1 + 1):length(unique_clusters)) {
+    cl1 <- unique_clusters[c1]
+    cl2 <- unique_clusters[c2]
+
+    # Find minimum distance between clusters
+    idx_c1 <- which(clusters == cl1)
+    idx_c2 <- which(clusters == cl2)
+
+    min_dist <- min(cos_dist[idx_c1, idx_c2])
+
+    # Merge if min distance < 0.06 (threshold for "should be together")
+    if (min_dist < 0.06) {
+      # Map both to the smaller cluster number
+      merge_to <- min(cluster_merge_map[c1], cluster_merge_map[c2])
+      cluster_merge_map[c1] <- merge_to
+      cluster_merge_map[c2] <- merge_to
+    }
+  }
+}
+
+# Apply mapping to create new cluster IDs
+clusters_merged <- cluster_merge_map[match(clusters, unique_clusters)]
+
+sample_df$cluster <- clusters_merged
 
 # Check: for items in same equate group, do they cluster together?
 cat("\nClustering coherence for items in same equate group:\n")

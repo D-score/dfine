@@ -241,9 +241,10 @@ get_mock_embeddings <- function(labels, seed = 123) {
 #' @param embeddings Matrix of embeddings (n_items x embedding_dim)
 #' @param n_clusters Number of clusters (default: 100)
 #' @param method Linkage method for hclust (default: "ward.D2")
+#' @param algorithm Clustering algorithm: "hierarchical" (default) or "hybrid" (DBSCAN + hierarchical)
 #'
 #' @return Vector of cluster assignments (length n_items)
-cluster_items <- function(embeddings, n_clusters = 100, method = "ward.D2") {
+cluster_items <- function(embeddings, n_clusters = 100, method = "ward.D2", algorithm = "hierarchical") {
   message("Computing cosine distance matrix...")
 
   # Normalize embeddings
