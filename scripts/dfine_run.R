@@ -599,25 +599,9 @@ dfine_run <- function(
     embeddings <- get_embeddings(labels, use_cache = use_cache)
   }
 
-  # For Scenario 2 (semantic_tau), use tau-weighted clustering
-  if (scenario == "semantic_tau") {
-    message("Scenario 2: Preparing tau-weighted clustering...")
-    # Get tau values for clustering
-    ib <- builtin_itembank[builtin_itembank$key == "gsed2406", ]
-    tau_lookup <- setNames(ib$tau, ib$item)
-    tau_values <- tau_lookup[items]
-
-    # Cluster with tau-weighting (30% semantic, 70% tau)
-    clusters <- cluster_items(
-      embeddings,
-      n_clusters = n_clusters,
-      tau_values = tau_values,
-      tau_weight = 0.7
-    )
-  } else {
-    # Semantic-only clustering for other scenarios
-    clusters <- cluster_items(embeddings, n_clusters = n_clusters)
-  }
+  # All scenarios use semantic clustering
+  # (Tau is used for difficulty estimation, not clustering structure)
+  clusters <- cluster_items(embeddings, n_clusters = n_clusters)
 
   # Estimate difficulty
   result <- estimate_difficulty(
