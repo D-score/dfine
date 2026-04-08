@@ -19,7 +19,7 @@
 #' @importFrom Matrix     sparseMatrix
 #' @importFrom plotly     plotly layout
 #' @importFrom rlang      eval_tidy sym syms
-#' @importFrom stats      coef lm na.omit plogis predict weighted.mean
+#' @importFrom stats      coef lm na.omit plogis predict qnorm weighted.mean
 #' @importFrom stringi    stri_extract_first_regex stri_order stri_sort
 #' @importFrom tidyr      drop_na pivot_longer pivot_wider
 #' @importFrom utils      flush.console
