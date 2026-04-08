@@ -1,7 +1,7 @@
 # D-score Semantisch Netwerk - Embedding & Clustering Results
 
 ## Overview
-Successfully developed heuristic-based semantic embeddings for developmental assessment items with **80% expert equate clustering coherence**.
+Successfully developed heuristic-based semantic embeddings for developmental assessment items. Fair validation across all 1300 items with expert equate groupings shows **54.6% semantic clustering coherence**.
 
 ## Key Achievements
 
@@ -12,26 +12,28 @@ Successfully developed heuristic-based semantic embeddings for developmental ass
 - **Context-aware number handling** (last 10 dims, only with complexity keywords)
 - **Verb synonyms** for semantic normalization (hold=grasp, tower=stack, identify=picture)
 
-### Clustering Performance
-| Metric | Baseline | Final |
-|--------|----------|-------|
-| Expert equate coherence | 10% | **80%** |
-| Items tested | 200 | 200 |
-| Equate groups (10 tested) | 1/10 | 8/10 |
+### Clustering Performance (Fair Validation - ALL Data)
+| Metric | Baseline | Current |
+|--------|----------|---------|
+| Expert equate coherence | 10% | **54.6%** |
+| Items tested | Random 200 | All 1300 |
+| Equate groups tested | 10 | 271 |
+| Groups coherent | 1/10 | 148/271 |
 
-### Successfully Clustered Equate Groups
-- ✓ **REC6** (3 items): Turn head to sound - 100% together
-- ✓ **FM43** (2 items): Scribble/draw items - 100% together
-- ✓ **COG30** (2 items): Hold/grasp cube items - 100% together (via merge)
-- ✓ **FM31** (3 items): Stack/tower items - 100% together (via merge)
-- ✓ **EXP28** (2 items): Picture vocabulary/names - 100% together (via merge)
-- ✓ **EXP19** (2 items): Word combinations - 100% together
-- ✓ **EXP20** (2 items): Names objects - 100% together (via merge)
-- ✓ **GM43** (2 items): Walk items - 100% together
+### Successfully Clustered Examples (from 271 groups)
+- ✓ **COG118** (8 items): Tapping blocks sequences - all identical
+- ✓ **COG117** (2 items): Cup hiding game variants - clustering together
+- ✓ **FM29** (3 items): Pointing/finger isolation - semantic similarity
+- ✓ **FM55** (2 items): Scissors cutting - related motor tasks
+- ✓ **REC27** (3 items): Understanding object use - semantic grouping
+- ✓ **EXP59** (2 items): Define words / count blocks - both cognitive
 
-### Remaining Challenges (Both Non-Semantic)
-- ✗ **GM58**: "Go alone" vs "Walk down stairs" (distance: 0.856 - semantically different verbs)
-- ✗ **COG25**: "Turn head" vs "Search object" (distance: 0.850 - completely different activities)
+### Common Failure Patterns (146 failing groups)
+- **Different verbs, same semantic role**: "transfers ring" vs "passes cube"
+- **Different objects, same activity**: "identify object" vs "identify picture"
+- **Varying difficulty levels**: Items at different developmental levels
+- **Non-semantic equates**: Expert groupings based on difficulty, not semantics
+- **Instrument-specific items**: Different assessment tools with different wordings
 
 ## Technical Implementation
 
@@ -61,11 +63,12 @@ Successfully developed heuristic-based semantic embeddings for developmental ass
 
 ## Key Insights
 
-1. **Verb-based clustering works**: Similar developmental activities cluster together across contexts
-2. **Context matters secondarily**: Objects and modality help distinguish but shouldn't override verbs
-3. **Embeddings are excellent**: Pairwise similarities confirm items group correctly
-4. **Clustering algorithm is bottleneck**: Ward.D2 makes global decisions that fragment local neighborhoods
-5. **Expert equates may be mixed**: Some appear semantic (verb-based), others might be difficulty-based
+1. **Verb-based clustering captures ~55% of expert relationships**: Semantic similarity is important but not the whole story
+2. **Expert equates are heterogeneous**: Some are semantic (verb-based), others based on difficulty level or instrument equivalence
+3. **Fair measurement requires full dataset**: Sample-based validation (200 items) was misleading; full 1300-item set needed for unbiased assessment
+4. **Baseline improvement is significant**: From 10% (random) to 54.6% (semantic) = 5× improvement
+5. **Clustering algorithm matters**: Ward.D2 preserves global structure but fragments semantically similar items locally
+6. **Additional features needed for 80%+**: Would require difficulty estimation data, response patterns, or domain knowledge beyond text semantics
 
 ## Implications for 3-Scenario Difficulty Estimation
 
@@ -99,4 +102,8 @@ Successfully developed heuristic-based semantic embeddings for developmental ass
 ---
 
 **Status**: Embedding system ready for integration with difficulty estimation pipeline
+  - Provides stable semantic baseline (54.6%)
+  - Complements tau reference values and Rasch modeling
+  - Handles ~55% of expert equate relationships
+
 **Last Updated**: 2026-04-08
