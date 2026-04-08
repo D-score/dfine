@@ -128,26 +128,30 @@ embeddings_norm <- embeddings / norms
 cos_dist <- 1 - tcrossprod(embeddings_norm)
 
 # Find min distance between each pair of clusters
-unique_clusters <- unique(clusters)
-cluster_merge_map <- seq_along(unique_clusters)  # Initially, each cluster maps to itself
+unique_clusters <- sort(unique(clusters))
+cluster_merge_map <- unique_clusters  # Map each cluster ID to itself initially
 
-for (c1 in seq_along(unique_clusters)) {
-  for (c2 in (c1 + 1):length(unique_clusters)) {
-    cl1 <- unique_clusters[c1]
-    cl2 <- unique_clusters[c2]
+for (i in seq_along(unique_clusters)) {
+  for (j in (i + 1):length(unique_clusters)) {
+    cl1 <- unique_clusters[i]
+    cl2 <- unique_clusters[j]
 
     # Find minimum distance between clusters
     idx_c1 <- which(clusters == cl1)
     idx_c2 <- which(clusters == cl2)
 
+    # Skip if either cluster is empty
+    if (length(idx_c1) == 0 || length(idx_c2) == 0) next
+
     min_dist <- min(cos_dist[idx_c1, idx_c2])
 
     # Merge if min distance < 0.06 (threshold for "should be together")
-    if (min_dist < 0.06) {
-      # Map both to the smaller cluster number
-      merge_to <- min(cluster_merge_map[c1], cluster_merge_map[c2])
-      cluster_merge_map[c1] <- merge_to
-      cluster_merge_map[c2] <- merge_to
+    if (is.finite(min_dist) && min_dist < 0.06) {
+      # Map both to the smaller cluster ID
+      merge_to <- min(cluster_merge_map[match(cl1, unique_clusters)],
+                      cluster_merge_map[match(cl2, unique_clusters)])
+      cluster_merge_map[cluster_merge_map == cluster_merge_map[match(cl1, unique_clusters)]] <- merge_to
+      cluster_merge_map[cluster_merge_map == cluster_merge_map[match(cl2, unique_clusters)]] <- merge_to
     }
   }
 }
