@@ -1,0 +1,177 @@
+"item","label","cluster","empirical","is_fixed","tau"
+"aqicmc013","""Does your baby respond to the tone of your voice and stop her activity at least briefly when you say """"no-no"""" to her?""",5,"yes","estimated",35.0433969987411
+"aqicmc038","""When you ask, """"What is your name?"""" does your child say her first name or nickname?""",5,"yes","fixed",69.96
+"aqicmc044","""Does your child name at least three items from a common category? For example, if you say to your child, """"Tell me some things that you can eat,"""" does your child answer with something like, """"Cookies, eggs, and cereal""""? Or if you say, """"Tell me the names of some animals,"""" does your child answer with something like, """"cow, dog, and elephant""""?""",5,"no","estimated",NA
+"aqicmc050","when child talks on the phone do people understand",5,"no","estimated",NA
+"aqicmc061","""When you ask, """"What is your name?"""" does your child say both her first and last names?""",5,"yes","fixed",77.46
+"aqifmc048","""Ask your child to trace on the line below with a pencil. Does your child trace on the line without going off the line more than two times? (Mark """"sometimes"""" if your child goes off the line three times.)""",5,"no","estimated",NA
+"aqipxc046","""When shown objects and asked, """"What color is this?"""" does your child name five different colors like red, blue, yellow, orange, black, white, or pink? (Mark """"yes"""" only if your child answers the question correctly using five colors.)""",5,"no","estimated",NA
+"aqipxc048","""Does your child know the following six words for shapes? For example, your child says, """"That's a square,"""" when pointing to a box. If she knows at least 3 shapes mark """"sometimes"""". a. circle  b. triangle  c. diamond  d. square  e. rectangle  f. star.""",5,"no","estimated",NA
+"aqipxc052","""Does your child know the names of numbers?( Mark """"yes"""" if he identifies the three numbers (3, 1, 2) below. Mark """"sometimes"""" if he identifies two numbers.)""",5,"no","estimated",NA
+"aqipxc057","Does your child know the sounds of 5 of these letters? s, t, k, m, p, c, f, j.",5,"no","estimated",NA
+"aqipxc061","""Ask your child what day comes before and after Friday, does your child answer correctly? Mark """"sometimes"""" if your child can name one of the days.""",5,"no","estimated",NA
+"aqipxc067","Ask your child what is 4 plus 2, 3 plus 5, 7 plus 1. Does your child correctly add the numbers? They can use their fingers to count.",5,"no","estimated",NA
+"aqislc005","When your baby sees the breast or bottle, does he seem to know he is about to be fed?",5,"no","estimated",NA
+"aqislc039","""Does your child call herself """"I"""" or """"me"""" more often than her own name? For example, """"I do it,"""" more often than """"Juanita do it.""""""",5,"yes","estimated",69.3325527083975
+"aqislc041","""Using these exact words, ask your child, """"Are you a girl or a boy?"""" Does your child answer correctly?""",5,"yes","estimated",75.748329157489
+"aqislc055","tells at least 4 of first name age city last name boy or girl and telephone number",5,"no","estimated",NA
+"barxxc017","Says his full name (mom report)",5,"no","estimated",NA
+"barxxx017","Says his full name",5,"yes","fixed",75.99
+"batcgd017","Locates hidden items in a picture scene - Level 1",5,"yes","estimated",78.5793895601367
+"batcgd019","Locates hidden items in a picture scene - Level 2",5,"yes","estimated",82.8066322739279
+"batcgd021","Identifies the picture that is different",5,"yes","estimated",93.0172711198134
+"batcmd027","Describes what is happening in a picture",5,"yes","estimated",90.617993953525
+"batsld004","Responds to his/her name (TS4)",5,"no","estimated",NA
+"batsld009","Knows his/her first name (TS9)",5,"yes","estimated",75.6681108349664
+"batsld010","Uses pronoun or his/her name to refer to self (TS10)",5,"no","estimated",NA
+"by1mdd130","names 1 picture",5,"yes","estimated",59.0749054001653
+"by1mdd145","names watch, 4th picture",5,"yes","estimated",72.417226443999
+"by1mdd150","names watch, 2nd picture",5,"yes","estimated",71.844333071308
+"by2mdd109","Names Picture Series: 1 Picture",5,"no","estimated",NA
+"by2mdd133","Names Picture Series: 5 Pictures",5,"no","estimated",NA
+"by2mdd142","Produces multiple word utterances in response to picture book",5,"no","estimated",NA
+"by2mdd146","Counts (number names)",5,"no","estimated",NA
+"by3exd022","Names Picture Series: 1 Picture",5,"yes","fixed",61.13
+"by3exd028","Names Picture Series: 5 Pictures",5,"yes","estimated",67.0873324709609
+"by3exd031","Names Action Picture Series: 1 Picture",5,"yes","fixed",72.77
+"by3exd035","Names Action Picture Series: 3 Pictures",5,"yes","fixed",78.63
+"by3exd037","Names Action Picture Series: 5 Pictures",5,"yes","fixed",83.3
+"by3red009","Responds to name",5,"yes","estimated",37.5252431144577
+"by3red017","Identifies Picture Series: 1 correct",5,"yes","fixed",53.17
+"by3red021","Identifies Picture Series: 3 Correct",5,"yes","fixed",57.52
+"by3red023","Identifies Action Picture Series: 1 correct",5,"yes","fixed",62.3
+"by3red026","Identifies Action Picture Series: 3 correct",5,"yes","fixed",68.01
+"by3red029","Identifies Action Picture Series: 5 correct",5,"yes","fixed",73.38
+"croclc012","""When you talk to the child, does he/she respond by making a sound (e.g., """"ba,"""" """"da,"""" or """"do"""") or by saying a word? """,5,"no","estimated",NA
+"croclc013","Does the child recognize his/her name or nickname? That is, does he/she respond differently to his/her name than to other sounds or words?",5,"no","estimated",NA
+"croclc028","Can the child correctly name at least one family member other than mom and dad (e.g., name of brother, sister, aunt, uncle)?",5,"no","estimated",NA
+"croclc032","Can the child tell you or someone familiar his/her own name or nickname when asked to?",5,"no","estimated",NA
+"croclc038","Does the child know the names of at least two body parts (e.g., arm, eye, or nose)?",5,"no","estimated",NA
+"croclc042","""Can the child correctly ask questions using any of the words """"what,"""" """"which,"""" """"where,"""" or """"who""""? """,5,"no","estimated",NA
+"croclc047","Does the child know the names of any letters (e.g., A, B, C)?",5,"no","estimated",NA
+"croclc051","""Does the child ask """"why"""" questions (e.g., """"Why are you tall?"""")? """,5,"no","estimated",NA
+"crosec034","Is the child often impatient or unwilling to wait when you ask him/her to?",5,"no","estimated",NA
+"crosec058","""Does the child ask about familiar people other than parents when they are not there (e.g., """"Where is the neighbor?"""")? """,5,"no","estimated",NA
+"ddicmd136","""Reacts to verbal request (M; can ask parents)""",5,"yes","fixed",41.76
+"ddicmm030","""Smiles in response (M; can ask parents)""",5,"yes","fixed",13.22
+"ddicmm036","""Waves 'bye-bye' (M; can ask parents)""",5,"yes","fixed",39.28
+"ddicmm043","""Refers to self using 'me' or 'I' (M; can ask parents)""",5,"yes","fixed",62.83
+"ddicmm046","""Can be understood by family (M; can ask parents)""",5,"no","estimated",NA
+"ddicmm047","""Talks spontaneously on daily events (M; can ask parents)""",5,"no","estimated",NA
+"ddicmm050","""Asks questions:how many, when, why (M; can ask parents)""",5,"no","estimated",NA
+"ddifmm014","""Explores environment energetically (M; can ask parents)""",5,"yes","fixed",40.32
+"ddifmm016","""Imitates everyday activities (M; can ask parents)""",5,"yes","fixed",45.72
+"ddifmm019","""Takes off shoes and socks (M; can ask parents)""",5,"yes","estimated",60.3934851573944
+"ddigmd146","""Drinks from cup (M; can ask parents)""",5,"yes","estimated",57.0359533794462
+"ddigmm066","""Crawls, abdomen off the floor (M; can ask parents)""",5,"yes","fixed",42.58
+"ddigmm073","""Rides on tricycle (M; can ask parents)""",5,"no","estimated",NA
+"denlgd001","Respond to Bell",5,"no","estimated",NA
+"denlgd020","Name Pictures (1)",5,"yes","estimated",67.8659757343263
+"denlgd024","Name 4 pictures",5,"yes","fixed",73.19
+"denlgd025","Know Actions (2)",5,"yes","fixed",73.57
+"denlgd026","Know Adjectives (2)",5,"yes","estimated",81.9538467412982
+"denlgd027","Name Color (1 or 4)",5,"yes","estimated",82.0752195362304
+"denlgd031","Know Actions (2) (4)",5,"yes","estimated",85.0054886131545
+"denlgd033","Understand 4 Prepositions",5,"yes","fixed",85.46
+"denlgd034","Name Color (4)",5,"yes","estimated",88.0259924126319
+"densld020","name friend",5,"yes","estimated",79.5421912566642
+"dmclgd008","Says more than ----- words (record the number of word the mother says)",5,"no","estimated",NA
+"dmclgd010","Identifies of familiar objects: record the number reported",5,"no","estimated",NA
+"dmclgd011","Names familiar objects: record the number reported",5,"no","estimated",NA
+"dmcsld008","Goes happily with people he know",5,"no","estimated",NA
+"dmcsld009","Reacts to own name",5,"no","estimated",NA
+"ecdxxc005","Can (name) say 10 or more words, like 'mama' or 'ball'?",5,"no","estimated",NA
+"ecdxxc006","Can (name) speak using sentences of 3 or more words that go together, for example, 'I want water' or 'The house is big'?",5,"no","estimated",NA
+"ecdxxc007","Can (name) speak using sentences of 5 or more words that go together, for example, 'The house is very big'?",5,"no","estimated",NA
+"ecdxxc008","Can (name) correctly use any of the words 'I', 'you', 'she', or 'he', for example, 'I want water' or 'He eats rice'?",5,"no","estimated",NA
+"ecdxxc010","Can (name) recognize at least 5 letters of the alphabet?",5,"no","estimated",NA
+"ecdxxc012","Can (name) recognize all numbers from 1 to 5?",5,"no","estimated",NA
+"ecdxxc014","Can (name) count 10 objects, for example 10 fingers or 10 blocks, without mistakes?",5,"no","estimated",NA
+"ecdxxc016","Does (name) ask about familiar people other than parents when they are not there, for example, 'Where is Grandma?'?",5,"no","estimated",NA
+"ecdxxc018","Does (name) get along well with other children?",5,"no","estimated",NA
+"ecdxxc019","How often does (name) seem to be very sad or depressed? Would you say: daily, weekly, monthly, a few times a year, or never?",5,"no","estimated",NA
+"gl1lgd018","B18 Identifies 2 objects you name (2X)",5,"no","estimated",NA
+"gl1lgd019","B19 Identifies 5 objects you name (2X)",5,"no","estimated",NA
+"gl1lgd035","B35 Says first name (2X)",5,"no","estimated",NA
+"gl1lgd044","B44 Describes picture (2X)",5,"no","estimated",NA
+"gpaclc096","Can your child correctly name at least one family member other than mom and dad (e.g., name of brother, sister, aunt, uncle)?",5,"no","estimated",NA
+"gpaclc100","Can your child name at least two body parts (e.g., arm, eye, or nose)?",5,"no","estimated",NA
+"gpaclc108","Can your child tell you or someone familiar his/her own name [nickname] when asked to?",5,"no","estimated",NA
+"gpaclc115","Can your child correctly ask questions using any of the words 'what,' 'which,' 'where,' or 'who'?",5,"no","estimated",NA
+"gpaclc122","Can the child name at least one color (e.g., red, blue, yellow)?",5,"no","estimated",NA
+"gpaclc124","Does your child ask 'why' questions (e.g., 'Why are you tall?')?",5,"no","estimated",NA
+"gpalgc131","Does your child understand the term 'longest'? For example, if you ask him/her to choose 'which is the longest of 3 objects?' (e.g. 3 spoons or sticks), would he/she be able to choose the longest?",5,"no","estimated",NA
+"gpasec123","Does your child know to keep quiet when the situation requires it? (e.g., at ceremonies, when someone is asleep)",5,"no","estimated",NA
+"grihsd203","(Hearing and Speech)Knows own name.",5,"yes","estimated",44.6989707702119
+"grihsd215","(Hearing and Speech) Picture vocabulary (1)",5,"yes","fixed",68.36
+"grihsd218","Picture vocabulary (2)",5,"yes","fixed",70.46
+"grihsd223","(Hearing and Speech) Picture vocabulary (4)",5,"yes","fixed",63.45
+"grihsd302","Picture vocabulary (12)",5,"yes","fixed",85.01
+"grihsd401","Names six or more objects in large picture",5,"yes","estimated",78.5046671251582
+"grihsd405","Picture vocabulary (18+)",5,"yes","estimated",94.9248828561024
+"grihsd505","(Hearing and Speech)  Picture description: 1+ sentences.",5,"yes","estimated",88.9232668374163
+"grihsd506","Names 12 objects in large picture",5,"yes","estimated",90.2808787609379
+"grihsd702","Picture Description - (3+), three sentences describing a picture",5,"yes","estimated",92.1220855222523
+"grihsd801","Picture description - (4+), four sentences describing picture",5,"no","estimated",NA
+"grired606","Know 'high' and 'low'",5,"no","estimated",NA
+"gs1cgc128","SF128 Does your child understand the term 'longest'? For example, if you ask him/her to choose 'which is the longest of 3 objects?' (e.g. 3 spoons or sticks), would he/she be able to choose the longest?",5,"no","estimated",NA
+"gs1cgc132","SF132 Can the child name at least one color (e.g., red, blue, yellow)? ",5,"no","estimated",NA
+"gs1lgc086","SF086 Can your child correctly name at least one family member other than mom and dad (e.g., name of brother, sister, aunt, uncle)? ",5,"no","estimated",NA
+"gs1lgc105","SF105 Can your child name at least two body parts (e.g., arm, eye, or nose)? ",5,"no","estimated",NA
+"gs1lgc109","SF109 Can your child tell you or someone familiar his/her own name [nickname] when asked to?",5,"no","estimated",NA
+"gs1lgc110","SF110 Can your child correctly ask questions using any of the words ""what"", ""which"", ""where"", or ""who""?",5,"no","estimated",NA
+"gs1lgc125","SF125 Does your child ask ""why"" questions (e.g., ""Why are you tall?"")?",5,"no","estimated",NA
+"gs1sec124","SF124 Does your child know to keep quiet when the situation requires it? (e.g., at ceremonies, when someone is asleep)",5,"no","estimated",NA
+"gtolgd018","B18. Identifies 2 objects you name",5,"no","estimated",NA
+"gtolgd026","B26. Identifies 5 objects you name",5,"no","estimated",NA
+"gtolgd030","B30. Child can say first name",5,"no","estimated",NA
+"gtolgd042","B42. Child describes picture",5,"no","estimated",NA
+"iyolgc015","Does your child usually understand what you say to him/her when you say it only once? For example, do you have to repeat what you said to be understood?",5,"no","estimated",NA
+"iyolgc024","Does your child ask questions using the words what, which, where, why, or who?",5,"no","estimated",NA
+"iyolgc029","""Does your child understand the term """"longest""""? For example, if you ask them to choose """"which is the longest of 3 objects?"""" e.g. 3 spoons or sticks  would he/she be able to choose the longest?""",5,"no","estimated",NA
+"mdtlgd006","Responds to his or her name",5,"no","estimated",NA
+"mdtlgd019","Child can NAME 5 objects in the basket",5,"no","estimated",NA
+"mdtlgd020","Child can tell you his or her first name",5,"no","estimated",NA
+"mdtlgd023","Child can NAME 10 objects in the basket",5,"no","estimated",NA
+"mulcgd140","Attends to picture (A/V)",5,"no","estimated",NA
+"mulcgd230","Memory for one picture",5,"no","estimated",NA
+"mulexd160","Labels picture",5,"no","estimated",NA
+"mulexd180","Picture vocabulary 1 five to ten 2 eleven to fourteen 3 fifteen tot sixteen 4 seventeen 5 eighteen",5,"no","estimated",NA
+"mulexd181","Picture vocabulary 1 five to ten 2 eleven to fourteen 3 fifteen tot sixteen 4 seventeen 5 eighteen",5,"no","estimated",NA
+"mulexd182","Picture vocabulary 1 five to ten 2 eleven to fourteen 3 fifteen to sixteen 4 seventeen 5 eighteen",5,"no","estimated",NA
+"mulexd183","Picture vocabulary 1 five to ten 2 eleven to fourteen 3 fifteen tot sixteen 4 seventeen 5 eighteen",5,"no","estimated",NA
+"mulexd184","Picture vocabulary 1 five to ten 2 eleven to fourteen 3 fifteen tot sixteen 4 seventeen 5 eighteen",5,"no","estimated",NA
+"mulred100","Recognizes own name",5,"no","estimated",NA
+"prifad071","Says name of mother",5,"no","estimated",NA
+"prihdd001","Can (childs name) identify or name at least 10 letters of alphabet?",5,"no","estimated",NA
+"prihdd002","Can (name) read at least 4 simple, popular words?",5,"no","estimated",NA
+"prihdd003","Does (name) know the name of and recognize the symbols of all numbers 1-10?",5,"no","estimated",NA
+"prihdd008","Does (name) get along well with other children?",5,"no","estimated",NA
+"prihdd010","Is (name) easily distracted?",5,"no","estimated",NA
+"prised003","(NAME) likes to meet/know adults",5,"no","estimated",NA
+"prised004","(Name) has some favorite/preferred friends.",5,"no","estimated",NA
+"prised005","(Name) worries if a known/familiar person is sick or hurt (is interested in the wellbeing/health of that person.",5,"no","estimated",NA
+"prised006","(Name) has preferences for some toys or activities",5,"no","estimated",NA
+"prised007","When you have to leave, (NAME) cries",5,"no","estimated",NA
+"prised010","(NAME) helps with some things around the house when asked",5,"no","estimated",NA
+"prised011","(NAME) worries if a person is crying (is interested in the wellbeing of that person)",5,"no","estimated",NA
+"prised016","When something bothers (NAME), s/he can go to a familiar/well known person and tell him/her.",5,"no","estimated",NA
+"rapclc093","Can your child ask for something by name when he/she wants it?",5,"no","estimated",NA
+"rapclc096","Can your child correctly name at least one family member other than mom and dad?",5,"no","estimated",NA
+"rapclc100","Can your child name at least two body parts?",5,"no","estimated",NA
+"rapclc108","Can your child tell you or someone familiar his/her own name [nickname] when asked to?",5,"no","estimated",NA
+"rapclc115","""Can your child correctly ask questions using any of the words """"what,"""" """"which,"""" """"where,"""" or """"who""""? """,5,"no","estimated",NA
+"rapclc122","Can the child name at least one color?",5,"no","estimated",NA
+"rapclc124","""Does your child ask """"why"""" questions? """,5,"no","estimated",NA
+"raplgc113","""Does your child know the difference between the words """"big"""" and """"small""""?""",5,"no","estimated",NA
+"raplgc131","Does your child understand the term 'longest'?",5,"no","estimated",NA
+"rapsec123","Does your child know to keep quiet when the situation requires it? (e.g., at ceremonies, when someone is asleep)",5,"no","estimated",NA
+"sgrhsd034","Knows own name.",5,"no","estimated",NA
+"sgrhsd045","Picture Vocabulary (1).",5,"no","estimated",NA
+"teplgd025","Child can say own name",5,"no","estimated",NA
+"teplgd031","Child can name at least 2 colors",5,"no","estimated",NA
+"teplgd035","Child describes a picture",5,"no","estimated",NA
+"teplgd036","Child can describe an absurd picture",5,"no","estimated",NA
+"vinxxc012","know what's edible",5,"yes","estimated",62.1748149999619
+"vinxxc017","ask or tell when it needs the toilet",5,"yes","estimated",61.13308496684
+"vinxxc050","Ask or tell when wants to go to toilet",5,"yes","estimated",59.8465406865474

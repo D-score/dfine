@@ -1,0 +1,237 @@
+"item","label","cluster","empirical","is_fixed","tau"
+"aqicmc022","""Does your baby say three words such as """"Mama"""", """"Dada"""" and """"Baba""""? (A """"word"""" is a sound or sounds your baby says consistently to mean someone or something)""",7,"yes","estimated",42.9992649073994
+"aqicmc025","""Does your baby/child say four or more words in addition to """"Mama"""" and """"Dada""""?""",7,"yes","estimated",53.7112933547549
+"aqicmc030","""Does your child say eight or more words in addition to """"Mama"""" and """"Dada""""?""",7,"yes","estimated",60.0389668491078
+"aqicmc033","""Does your child say 15 or more words in addition to """"Mama"""" and """"Dada""""?""",7,"yes","fixed",60.22
+"aqicmc045","""Does your child use endings of words, such as """"s,"""" """"ed,"""" and """"ing""""? For example, does your child say things like, """"I see two cats,"""" """"I am playing,"""" or """"I kicked the ball""""?""",7,"no","estimated",NA
+"aqicmc048","uses words to describe things",7,"no","estimated",NA
+"aqicmc052","""Does your child tell you at least two things about common objects? For example, if you say to your child, """"Tell me about your ball,"""" does he say something like, """"It's round. I throw it. It's big""""?""",7,"no","estimated",NA
+"aqicmc053","uses at least 5 words to describe position",7,"no","estimated",NA
+"aqicmc054","uses 5 words to describe how things feel",7,"no","estimated",NA
+"aqicmc056","uses words to talk about how things are different",7,"no","estimated",NA
+"aqicmc057","uses at least 3 irregular verbs for things in the past",7,"no","estimated",NA
+"aqicmc058","uses words that connect other words such as and",7,"no","estimated",NA
+"aqicmc060","""Does your child repeat the sentences shown below back to you, without any mistakes?(Read the sentences one at a time. You may repeat each sentence one time. Mark """"yes"""" if your child repeats both sentences without mistakes or """"sometimes"""" if your child repeats one sentence without mistakes. Jane hides her shoes for Maria to find. Al read the blue book under his bed.""",7,"no","estimated",NA
+"aqipxc038","""When you say, """"Say seven three,"""" does your child repeat just the two numbers in the same order? Do not repeat the numbers.If necessary, try another pair of numbers and say, """"Say eight two."""" Your child must repeat just one series of two numbers for you to answer """"yes"""" to this question.""",7,"yes","estimated",78.2011599602827
+"aqipxc042","""When you say, """"Say five eight three,"""" does your child repeat just the three numbers in the same order? Do not repeat the numbers. If necessary, try another series of numbers and say, """"Say six nine two."""" Your child must repeat just one series of three numbers for you to answer """"yes"""" to this question.""",7,"yes","estimated",84.1989922461014
+"aqipxc050","correctly names more than 10 letters",7,"no","estimated",NA
+"aqipxc060","Does your child say the days of the seven week in the correct order?",7,"no","estimated",NA
+"aqislc047","uses the toilet by himself",7,"no","estimated",NA
+"barxxc014","Says more than 5 words (mom report)",7,"no","estimated",NA
+"barxxx014","Says more than 5 words",7,"yes","fixed",56.09
+"batadd026","Uses emergency phone numbers",7,"no","estimated",NA
+"batcgd018","Names the colores red, green, and blue",7,"yes","estimated",88.0957244498976
+"batcmd006","Uses 1 or more words (TS 66)",7,"no","estimated",NA
+"batcmd008","Uses pronouns I, you and me TS 68)",7,"no","estimated",NA
+"batcmd012","Identifies family members or pets when named",7,"yes","estimated",50.6444927046688
+"batcmd013","Uses variations in his/her voice",7,"yes","estimated",47.4173040266433
+"batcmd017","Uses 2-words utterances to express meaningful relationships",7,"yes","estimated",69.6593316599589
+"batcmd019","Uses words to relate information about other people, their actions, or their experiences",7,"yes","estimated",79.7965795040368
+"batcmd023","Identifies a word from its definition",7,"yes","estimated",85.0398177019519
+"batcmd025","Uses plural forms ending in the /ez/ sound",7,"yes","estimated",90.2050558653704
+"by1mdd085","""says """"da-da"""" or equivalent""",7,"yes","estimated",36.1031172121957
+"by1mdd113","says 2 words",7,"yes","fixed",56.83
+"by1mdd116","uses gestures to  make wants known",7,"yes","fixed",52.45
+"by1mdd127","uses words to  make wants known",7,"yes","estimated",58.5096833128773
+"by1mdd138","names 2 objects",7,"yes","estimated",63.0029660595366
+"by1mdd141","names 3 pictures",7,"yes","estimated",65.2446607199072
+"by1mdd146","names 3 objects",7,"yes","estimated",66.2160404008526
+"by1mdd149","names 5 pictures",7,"no","estimated",NA
+"by2mdd044","Uses eye-hand coordination in reaching",7,"no","estimated",NA
+"by2mdd068","Uses gestures",7,"no","estimated",NA
+"by2mdd100","Uses Words Appropriately Series: 2 words",7,"no","estimated",NA
+"by2mdd106","Uses word to make wants known",7,"no","estimated",NA
+"by2mdd113","Says 8 words",7,"no","estimated",NA
+"by2mdd114","Uses a two-word utterance",7,"no","estimated",NA
+"by2mdd118","Identifies Objects in Photograph",7,"no","estimated",NA
+"by2mdd121","Uses pronouns",7,"no","estimated",NA
+"by2mdd127","Uses 3 word sentence",7,"no","estimated",NA
+"by2mdd148","Uses past tense",7,"no","estimated",NA
+"by2mdd154","Identifies gender",7,"no","estimated",NA
+"by2mdd155","Names 4 colours",7,"no","estimated",NA
+"by2mdd166","Identifies 3 incomplete pics",7,"no","estimated",NA
+"by2pdd057","Uses partial thumb opposition to graps rod",7,"no","estimated",NA
+"by2pdd097","Uses eye-hand coordination in tossing ring",7,"no","estimated",NA
+"by3cgd081","Identifies 3 incomplete pictures",7,"yes","estimated",87.347209993593
+"by3exd009","Uses gestures",7,"yes","estimated",37.3618056121451
+"by3exd014","Uses one-word approximations",7,"yes","fixed",49.94
+"by3exd018","Uses Words Appropriately Series: 2 words",7,"yes","fixed",55.76
+"by3exd019","Uses word to make wants known",7,"yes","estimated",60.4335142344772
+"by3exd023","Uses Words Appropriately Series: 8 words",7,"yes","fixed",65.86
+"by3exd026","Uses a two-word utterance",7,"yes","estimated",71.0171695308478
+"by3exd029","Uses multiple-word utterances",7,"yes","fixed",72.5
+"by3exd030","Uses pronouns",7,"yes","fixed",72.29
+"by3exd034","Uses verb +ing",7,"yes","fixed",78.86
+"by3exd036","Uses different word combinations",7,"yes","estimated",78.7681104603097
+"by3exd038","Uses plurals",7,"yes","fixed",86.33
+"by3exd040","Uses possessives",7,"yes","fixed",82.22
+"by3exd041","Names 4 colours",7,"yes","fixed",96.61
+"by3exd044","Uses prepositions",7,"yes","estimated",92.7850852477732
+"by3exd045","Uses present progressive form",7,"yes","fixed",86.64
+"by3exd046","Describes Pictures Series: Uses 4-5 word sentences",7,"yes","estimated",84.1289954963541
+"by3exd047","Describes Pictures Series: Uses past tense",7,"yes","estimated",88.7425890052224
+"by3exd048","Describes Pictures Series: Uses future tense",7,"yes","estimated",91.4822850187405
+"by3red022","Identifies 3 clothing items",7,"yes","fixed",61.38
+"by3red024","Identifies 5 parts of the body",7,"yes","fixed",62.33
+"by3red035","Identifies colours",7,"yes","fixed",93.36
+"by3red049","Identifies categories of objects",7,"yes","estimated",90.7265004957089
+"croclc018","Does the child try to repeat sounds or words said by other people?",7,"no","estimated",NA
+"croclc021","""Can the child say one or more words (e.g., names like """"Mama"""" or """"ba"""" for """"ball"""")? """,7,"no","estimated",NA
+"croclc023","""Can the child say five or more separate words (e.g., names like """"Mama"""" or objects like """"ball"""")? """,7,"no","estimated",NA
+"croclc027","""Can the child say ten or more separate words (e.g., names like """"Mama"""" or objects like """"ball"""")? """,7,"no","estimated",NA
+"croclc037","Can the child sing a short song or repeat parts of a rhyme from memory by him/herself?",7,"no","estimated",NA
+"croclc044","Can the child identify at least one color (e.g., red, blue, yellow)?",7,"no","estimated",NA
+"crosec005","Does the child react differently according to the tone of your voice (e.g., smiles when you say something in a happy tone)?",7,"no","estimated",NA
+"crosec042","""Can the child say what he/she likes or dislikes (e.g., """"I like sweets"""")? """,7,"no","estimated",NA
+"crosec051","""Can the child say what others like or dislike (e.g., """"Mama doesn't like fruit,"""" Papa likes football)?""",7,"no","estimated",NA
+"ddicmd141","Identifies two named objects",7,"yes","fixed",54.92
+"ddicmm033","Says dada, baba, gaga",7,"yes","fixed",29.14
+"ddicmm037","Uses two words with comprehension",7,"yes","fixed",49.32
+"ddicmm039","Says three 'words'",7,"yes","fixed",50.46
+"ddicmm041","Says sentences with 2 words",7,"yes","fixed",63.12
+"ddicmm045","""Says """"sentences"""" of 3 or more words""",7,"no","estimated",NA
+"denlgd014","Say 1 Word",7,"yes","fixed",44.42
+"denlgd015","Say 2 Words",7,"yes","fixed",48.23
+"denlgd016","Say 3 Words",7,"yes","fixed",51.58
+"denlgd017","Say 6 Words",7,"yes","estimated",59.0534583655304
+"dmclgd003","Uses synonyms e.g. tamu tamu for sweet foods",7,"no","estimated",NA
+"dmclgd004","Uses onomatopes. These are words that describe sounds in a particular situation. E.g. mee for goat, boo for cow",7,"no","estimated",NA
+"dmclgd005","Uses gestures to communicate",7,"no","estimated",NA
+"dmclgd006","Uses one definite word",7,"no","estimated",NA
+"dmclgd007","Says more than three words",7,"no","estimated",NA
+"dmclgd009","Uses two words combinations",7,"no","estimated",NA
+"dmcsld020","Uses hands to feed self: spillage",7,"no","estimated",NA
+"dmcsld021","Uses hands to feed self: no spillage",7,"no","estimated",NA
+"dmcsld022","Uses spoon to feed self: spillage",7,"no","estimated",NA
+"dmcsld023","Uses spoon to feed self: no spillage",7,"no","estimated",NA
+"dmcsld026","Usually says when pressed (wants to go for a short call).",7,"no","estimated",NA
+"gh1clc040","HF040 Can your child say five or more separate words (e.g., names like 'Mama' or objects like 'ball')?",7,"no","estimated",NA
+"gh1cmc045","HF045 Can your child say ten or more words in addition to 'Mama' and 'Dada'?",7,"no","estimated",NA
+"gh1lgc027","HF027 Does your child stop what he/she is doing when you say 'Stop!' even if just for a second?",7,"no","estimated",NA
+"gl1lgd010","B10 Uses gestures to communicate",7,"no","estimated",NA
+"gl1lgd011","B11 Uses 2 - 4 syllable babble",7,"no","estimated",NA
+"gl1lgd013","B13 Uses 1 definite word",7,"no","estimated",NA
+"gl1lgd021","B21 Identifies 3 items of clothing",7,"no","estimated",NA
+"gl1lgd026","B26 Says sentences with 2 words together",7,"no","estimated",NA
+"gl1lgd027","B27 Names 4 pictures",7,"no","estimated",NA
+"gl1lgd028","B28 Uses 5 clear words",7,"no","estimated",NA
+"gl1lgd030","B30 Names 5 objects (2X)",7,"no","estimated",NA
+"gl1lgd031","B31 Uses multiple-word utterances",7,"no","estimated",NA
+"gl1lgd036","B36 Names 10 objects (2X)",7,"no","estimated",NA
+"gl1lgd038","B38 Identifies 2 or more colours (2X)",7,"no","estimated",NA
+"gl1lgd040","B40 Names at least 2 colours (2X)",7,"no","estimated",NA
+"gl1lgd041","B41 Identifies 5 action pictures",7,"no","estimated",NA
+"gl1lgd042","B42 Identifies at least 2 shapes (2X)",7,"no","estimated",NA
+"gl1lgd049","B49 Names actions (5)",7,"no","estimated",NA
+"gpaclc089","Can your child say five or more separate words (e.g., names like 'Mama' or objects like 'ball')?",7,"no","estimated",NA
+"gpaclc105","Can your child say 15 or more separate words (e.g., names like 'Mama' or objects like 'ball')?",7,"no","estimated",NA
+"gpaclc107","Can your child sing a short song or repeat parts of a rhyme from memory by him/herself?",7,"no","estimated",NA
+"gpacmc090","Can your child say ten or more words in addition to 'Mama' and 'Dada'?",7,"no","estimated",NA
+"gpalgc059","Does your child stop what he/she is doing when you say 'Stop!' even if just for a second?",7,"no","estimated",NA
+"gpasec114","Can your child say what he/she likes or dislikes (e.g., 'I like sweets')?",7,"no","estimated",NA
+"gpasec136","Can your child say what others like or dislike (e.g., 'Mama doesn't like fruit,' Papa likes football)?",7,"no","estimated",NA
+"griehd201","Uses pencil on paper a little",7,"yes","fixed",44.92
+"grihsd017","(Hearing and Speech) Says Mama or Dada, etc. (one word clear)",7,"yes","fixed",46.24
+"grihsd021","says 2 clear words",7,"yes","estimated",47.1584856426777
+"grihsd024","Says three clear words",7,"yes","fixed",47.32
+"grihsd206","Uses 4 clear words",7,"yes","estimated",51.911633210498
+"grihsd208","Uses 5 clear words",7,"yes","fixed",63.56
+"grihsd211","Uses 6 or 7 clear words",7,"yes","estimated",54.6895832218582
+"grihsd216","Uses 12+ clear words",7,"yes","fixed",58.42
+"grihsd217","Uses word combinations",7,"yes","fixed",60.96
+"grihsd219","Uses 20+ clear words",7,"yes","fixed",61.37
+"grihsd222","(Hearing and Speech) Names 4 objects in box",7,"yes","fixed",67.1
+"grihsd224","(Hearing and Speech) Uses sentences of 4+ syllables",7,"yes","fixed",67.91
+"grihsd301","Names 12 of 18 objects in box",7,"yes","fixed",76.02
+"grihsd305","Uses 2 descriptive words",7,"yes","estimated",81.5315148412005
+"grihsd402","Names 17-18 objects in box",7,"yes","estimated",90.6330607055226
+"grihsd403","Uses 2+ personal pronouns",7,"yes","estimated",70.7777913407657
+"grihsd603","Uses 6+ descriptive words",7,"yes","estimated",90.214837155354
+"grihsd605","Uses 6 + personal pronouns",7,"yes","estimated",88.9983508154577
+"grired704","Can say the days of the week",7,"no","estimated",NA
+"grired803","""Says 3 digits backwards: 186; 725; 493""",7,"no","estimated",NA
+"gs1lgc058","SF058 Does your child stop what he/she is doing when you say ""Stop!"" even if just for a second?",7,"no","estimated",NA
+"gs1lgc084","SF084 Can your child say five or more separate words (e.g., names like ""Mama"" or objects like ""ball"")?",7,"no","estimated",NA
+"gs1lgc098","SF098 Can your child say ten or more words in addition to ""Mama"" and ""Dada""?",7,"no","estimated",NA
+"gs1lgc107","SF107 Can your child say 15 or more separate words (e.g., names like ""Mama"" or objects like ""ball"")?",7,"no","estimated",NA
+"gs1lgc113","SF113 Can your child sing a short song or repeat parts of a rhyme from memory by him/herself? ",7,"no","estimated",NA
+"gs1lgc121","SF121 Can your child say what he/she likes or dislikes (e.g., ""I like sweets"")?",7,"no","estimated",NA
+"gs1sec139","SF139 Can your child say what others like or dislike (e.g., ""Mama doesn't like fruit,"" ""Papa likes football"")?",7,"no","estimated",NA
+"gtolgd010","B10. Uses 2/4 syllable babble",7,"no","estimated",NA
+"gtolgd012","B12. Uses gestures to communicate",7,"no","estimated",NA
+"gtolgd014","B14. Uses one definite word",7,"no","estimated",NA
+"gtolgd016","B16. Uses 5 clear words",7,"no","estimated",NA
+"gtolgd022","B22. Identifies 3 clothing items",7,"no","estimated",NA
+"gtolgd024","B24. Says sentences with 2 words together",7,"no","estimated",NA
+"gtolgd027","B27. Names 5 objects",7,"no","estimated",NA
+"gtolgd033","B33. Names 4 pictures",7,"no","estimated",NA
+"gtolgd034","B34. Identifies 5 action pictures",7,"no","estimated",NA
+"gtolgd035","B35. Names 10 objects",7,"no","estimated",NA
+"gtolgd036","B36. Uses multiple-word utterances",7,"no","estimated",NA
+"gtolgd043","B43. Identifies 2 or more colors",7,"no","estimated",NA
+"gtolgd046","B46. Names actions (5)",7,"no","estimated",NA
+"gtolgd048","B48. Identifies at least 2 shapes",7,"no","estimated",NA
+"gtolgd049","B49. Names at least 2 colours",7,"no","estimated",NA
+"iyolgc008","Can your child say at least one word?",7,"no","estimated",NA
+"iyolgc019","Can your child say at least six words?",7,"no","estimated",NA
+"kdifmd004","Catches a ball uses hands and arms",7,"no","estimated",NA
+"mdtlgd005","Uses single syllables or sounds, for example Ma, Pa, Da, Ba, Ta",7,"no","estimated",NA
+"mdtlgd007","Uses 2/4 syllable babble such as Dada, Mama, Mimi, Tata, Papa, Yaya, Baba",7,"no","estimated",NA
+"mdtlgd012","Says 2 words, but words other than those used for mother and father",7,"no","estimated",NA
+"mdtlgd013","Says 2 words together",7,"no","estimated",NA
+"mdtlgd014","Says 6 words, but words other than those used for mother and father",7,"no","estimated",NA
+"mulcgd171","Matches objects with naming or without naming - 2 objects",7,"no","estimated",NA
+"mulcgd172","Matches objects with naming or without naming - 3 objects",7,"no","estimated",NA
+"mulexd110","Says first words 1 one word 2 two to seven words 3 eight words",7,"no","estimated",NA
+"mulexd111","Says first words 1 one word 2 two to seven words 3 eight words",7,"no","estimated",NA
+"mulexd112","Says first words 1 one word 2 two to seven words 3 eight words",7,"no","estimated",NA
+"mulexd150","Names objects 1 one to three 2 four to five 3 six",7,"no","estimated",NA
+"mulexd151","Names objects 1 one to three 2 four to five 3 six",7,"no","estimated",NA
+"mulexd152","Names objects 1 one to three 2 four to five 3 six",7,"no","estimated",NA
+"mulexd170","Uses two-word phrase",7,"no","estimated",NA
+"mulexd190","Uses pronouns",7,"no","estimated",NA
+"mulexd220","Uses three to four word sentences",7,"no","estimated",NA
+"mulexd260","Oral vocabulary five",7,"no","estimated",NA
+"mulexd261","Oral vocabulary seven",7,"no","estimated",NA
+"mulexd262","Oral vocabulary eight",7,"no","estimated",NA
+"mulexd263","Oral vocabulary nine",7,"no","estimated",NA
+"mulfmd130","Uses two hands together",7,"no","estimated",NA
+"mulred090","Recognizes familiar names, words",7,"no","estimated",NA
+"mulred140","Identifies objects (A/V)",7,"no","estimated",NA
+"mulred210","Identifies pictures (A/V)",7,"no","estimated",NA
+"mulred270","Identifies colors (A/V)",7,"no","estimated",NA
+"mulred330","Identifies letters (A/V) - twelve",7,"no","estimated",NA
+"mulred331","Identifies letters (A/V) - fourteen",7,"no","estimated",NA
+"prifad051","Names finger",7,"no","estimated",NA
+"prifad052","Names eyebrows",7,"no","estimated",NA
+"prifad053","Names knee",7,"no","estimated",NA
+"prifad054","Names belly",7,"no","estimated",NA
+"prifad055","Names elbow",7,"no","estimated",NA
+"rapclc033","Does your child recognize you or other family members?",7,"no","estimated",NA
+"rapclc089","Can your child say five or more separate words?",7,"no","estimated",NA
+"rapclc105","Can your child say ten or more separate words?",7,"no","estimated",NA
+"rapclc107","Can your child sing a short song or repeat parts of a rhyme from memory by him/herself?",7,"no","estimated",NA
+"rapcmc089","""Can your child say ten or more words in addition to """"Mama"""" and """"Dada""""?""",7,"no","estimated",NA
+"raplgc060","Does your child stop what he/she is doing when you say 'Stop!' even if just for a second?",7,"no","estimated",NA
+"raplgc098","Can your child identify at least seven objects?",7,"no","estimated",NA
+"rapsec114","Can your child say what he/she likes or dislikes?",7,"no","estimated",NA
+"rapsec136","Can your child say what others like or dislike?",7,"no","estimated",NA
+"sbifrd009","Identify missing image: Red triangle",7,"yes","estimated",78.8890380646321
+"sbifrd010","Identify missing image: Yellow square",7,"yes","estimated",80.725178495398
+"sbifrd011","Identify missing image: Blue circle",7,"yes","estimated",79.2074708828646
+"sbifrd012","Identify missing image: Cat",7,"yes","estimated",80.6810897833394
+"sbifrd013","Identify missing image: Horse",7,"no","estimated",NA
+"sgrhsd023","Says  Mama  or  Dada, etc.  (one  word  clear).",7,"no","estimated",NA
+"sgrhsd026","Says two clear words.",7,"no","estimated",NA
+"sgrhsd042","Uses 9 words.",7,"no","estimated",NA
+"sgrhsd052","Uses sentences of 4 + syllables.",7,"no","estimated",NA
+"sgrred035","Uses spoon",7,"yes","fixed",51.6
+"teplgd019","Child names 5 out of 8 animals",7,"no","estimated",NA
+"teplgd020","Child names 5 out of 8 objects",7,"no","estimated",NA
+"teplgd022","Child names 3 out of 4 actions",7,"no","estimated",NA
+"teplgd026","Child can say own sex",7,"no","estimated",NA
+"teplgd027","Child knows parents names",7,"no","estimated",NA
+"teplgd033","Child names at least 2 shapes",7,"no","estimated",NA
+"teplgd037","Child uses plurals",7,"no","estimated",NA
+"teplgd291","""Child correctly uses preposition """"behind""""""",7,"no","estimated",NA
+"vinxxc013","use names of objects - shoe",7,"yes","fixed",55.74
