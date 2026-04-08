@@ -242,9 +242,12 @@ get_mock_embeddings <- function(labels, seed = 123) {
 #' @param n_clusters Number of clusters (default: 100)
 #' @param method Linkage method for hclust (default: "ward.D2")
 #' @param algorithm Clustering algorithm: "hierarchical" (default) or "hybrid" (DBSCAN + hierarchical)
+#' @param tau_values Optional vector of tau (difficulty) values for tau-weighted clustering
+#' @param tau_weight Weight for tau in hybrid distance (default: 0 = semantic only, 1 = tau only)
 #'
 #' @return Vector of cluster assignments (length n_items)
-cluster_items <- function(embeddings, n_clusters = 100, method = "ward.D2", algorithm = "hierarchical") {
+cluster_items <- function(embeddings, n_clusters = 100, method = "ward.D2", algorithm = "hierarchical",
+                          tau_values = NULL, tau_weight = 0) {
   message("Computing cosine distance matrix...")
 
   # Normalize embeddings
@@ -267,7 +270,62 @@ cluster_items <- function(embeddings, n_clusters = 100, method = "ward.D2", algo
     warning("Found NaN/Inf in distance matrix, using Euclidean fallback")
     cos_dist <- as.matrix(dist(embeddings))
   }
-  cos_dist_sq <- as.dist(cos_dist)
+
+  # Apply tau-weighted distance if provided
+  if (!is.null(tau_values) && tau_weight > 0) {
+    message("Computing tau-weighted distance matrix (weight = ", tau_weight, ")...")
+
+    # First, do semantic clustering to identify clusters for tau imputation
+    cos_dist_sq <- as.dist(cos_dist)
+    hc_temp <- hclust(cos_dist_sq, method = method)
+    clusters_temp <- cutree(hc_temp, k = n_clusters)
+
+    # Impute missing tau values from cluster medians
+    tau_imputed <- tau_values
+    for (c in unique(clusters_temp)) {
+      mask <- clusters_temp == c
+      taus_in_cluster <- tau_values[mask]
+      taus_in_cluster <- taus_in_cluster[!is.na(taus_in_cluster)]
+
+      if (length(taus_in_cluster) > 0) {
+        cluster_tau_median <- median(taus_in_cluster)
+        tau_imputed[mask & is.na(tau_imputed)] <- cluster_tau_median
+      }
+    }
+
+    # For items still without tau, use global median
+    if (any(is.na(tau_imputed))) {
+      global_tau_median <- median(tau_imputed, na.rm = TRUE)
+      tau_imputed[is.na(tau_imputed)] <- global_tau_median
+    }
+
+    # Compute tau distance matrix
+    tau_dist <- as.matrix(dist(matrix(tau_imputed, ncol = 1)))
+
+    # Normalize both distances to 0-1 scale
+    max_cos <- max(cos_dist, na.rm = TRUE)
+    max_tau <- max(tau_dist, na.rm = TRUE)
+    if (max_cos == 0) max_cos <- 1
+    if (max_tau == 0) max_tau <- 1
+
+    cos_dist_norm <- cos_dist / max_cos
+    tau_dist_norm <- tau_dist / max_tau
+
+    # Create hybrid distance: (1-w)*semantic + w*tau
+    semantic_weight <- 1 - tau_weight
+    hybrid_dist <- semantic_weight * cos_dist_norm + tau_weight * tau_dist_norm
+
+    # Check for NaN/Inf
+    if (any(!is.finite(hybrid_dist))) {
+      warning("Found NaN/Inf in hybrid distance, falling back to semantic distance")
+      cos_dist_sq <- as.dist(cos_dist)
+    } else {
+      cos_dist_sq <- as.dist(hybrid_dist)
+      message("Using hybrid tau-weighted distance (semantic weight: ", semantic_weight, ", tau weight: ", tau_weight, ")")
+    }
+  } else {
+    cos_dist_sq <- as.dist(cos_dist)
+  }
 
   message("Hierarchical clustering with ", method, "...")
   hc <- hclust(cos_dist_sq, method = method)
@@ -541,8 +599,25 @@ dfine_run <- function(
     embeddings <- get_embeddings(labels, use_cache = use_cache)
   }
 
-  # Cluster
-  clusters <- cluster_items(embeddings, n_clusters = n_clusters)
+  # For Scenario 2 (semantic_tau), use tau-weighted clustering
+  if (scenario == "semantic_tau") {
+    message("Scenario 2: Preparing tau-weighted clustering...")
+    # Get tau values for clustering
+    ib <- builtin_itembank[builtin_itembank$key == "gsed2406", ]
+    tau_lookup <- setNames(ib$tau, ib$item)
+    tau_values <- tau_lookup[items]
+
+    # Cluster with tau-weighting (30% semantic, 70% tau)
+    clusters <- cluster_items(
+      embeddings,
+      n_clusters = n_clusters,
+      tau_values = tau_values,
+      tau_weight = 0.7
+    )
+  } else {
+    # Semantic-only clustering for other scenarios
+    clusters <- cluster_items(embeddings, n_clusters = n_clusters)
+  }
 
   # Estimate difficulty
   result <- estimate_difficulty(
